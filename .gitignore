@@ -1,0 +1,8 @@
+.env
+.env.*
+.venv/
+fonts/
+__pycache__/
+run.log
+posts/*/*
+!posts/*/slide-*.jpg

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Carousel</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Meow+Script&family=Outfit:wght@400;500&display=swap"
+    />
+    <style>
+      @font-face {
+        font-family: Nohemi;
+        font-weight: 500;
+        src: url(../../fonts/Nohemi-Medium.ttf);
+      }
+      @font-face {
+        font-family: Nohemi;
+        font-weight: 400;
+        src: url(../../fonts/Nohemi-Regular.ttf);
+      }
+      :root {
+        --ink: #0d0c0a;
+        --paper: #f8f6f1;
+        --gold: #ffd23f;
+        --sand: #d5d2c8;
+        --stone: #b5b2a8;
+        --line: #35332d;
+        --edge: #77746b;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #000;
+      }
+      .slide {
+        width: 1080px;
+        height: 1350px;
+        position: relative;
+        overflow: hidden;
+        background: var(--ink);
+        color: var(--paper);
+        font:
+          400 40px/1.4 Nohemi,
+          Outfit,
+          sans-serif;
+        padding: 84px;
+        display: flex;
+        flex-direction: column;
+      }
+      .slide > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* gold dots: fine dots fade out wide, bigger dots sit in the corner */
+      .slide::before,
+      .slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-size: 18px 18px;
+      }
+      .slide::before {
+        background-image: radial-gradient(
+          circle,
+          var(--gold) 1.6px,
+          transparent 2.2px
+        );
+        opacity: 0.38;
+        -webkit-mask-image: radial-gradient(
+          circle 640px at var(--c),
+          #000,
+          transparent
+        );
+        mask-image: radial-gradient(
+          circle 640px at var(--c),
+          #000,
+          transparent
+        );
+      }
+      .slide::after {
+        background-image: radial-gradient(
+          circle,
+          var(--gold) 3.4px,
+          transparent 4px
+        );
+        opacity: 0.6;
+        -webkit-mask-image: radial-gradient(
+          circle 360px at var(--c),
+          #000,
+          transparent
+        );
+        mask-image: radial-gradient(
+          circle 360px at var(--c),
+          #000,
+          transparent
+        );
+      }
+      .dots-tr {
+        --c: 100% 0;
+      }
+      .dots-br {
+        --c: 100% 100%;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 32px;
+        line-height: 1;
+        font-weight: 500;
+      }
+      .top svg {
+        width: 42px;
+        height: 42px;
+        flex: none;
+      }
+      .top span {
+        margin-left: auto;
+        color: var(--stone);
+        font-weight: 400;
+      }
+      .dots-tr .top span {
+        display: none;
+      }
+      .body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 44px;
+      }
+      .foot {
+        font-size: 28px;
+        line-height: 1.4;
+        color: var(--stone);
+        min-height: 40px;
+        max-width: 600px;
+      }
+
+      h1 {
+        font-weight: 500;
+        font-size: 124px;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      h2 {
+        font-weight: 500;
+        font-size: 88px;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+      }
+      h1 em,
+      h2 em {
+        font-family: "Meow Script", cursive;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 1.32em;
+        line-height: 0.75;
+        letter-spacing: 0;
+        color: var(--gold);
+      }
+      p {
+        font-size: 44px;
+        color: var(--sand);
+        max-width: 860px;
+        text-wrap: pretty;
+      }
+
+      .big {
+        font-weight: 500;
+        font-size: 300px;
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+        color: var(--gold);
+      }
+      .items {
+        display: flex;
+        flex-direction: column;
+      }
+      .items div {
+        border-top: 2px solid var(--line);
+        padding: 32px 0;
+      }
+      .items h3 {
+        font-weight: 500;
+        font-size: 48px;
+        line-height: 1.2;
+        color: var(--gold);
+        margin-bottom: 8px;
+      }
+      .items p {
+        font-size: 38px;
+      }
+      .bars {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .bars b {
+        font-weight: 500;
+        font-size: 40px;
+      }
+      .bars i {
+        display: block;
+        height: 84px;
+      }
+      .bars .before i {
+        border: 4px solid var(--edge);
+      }
+      .bars .after i {
+        background: var(--gold);
+      }
+      .bars .before b {
+        color: var(--stone);
+      }
+      .bars div {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .link {
+        color: var(--gold);
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- the H mark, defined once -->
+    <svg width="0" height="0" style="position:absolute">
+      <symbol id="mark" viewBox="0 0 37 37">
+        <g fill="#F8F6F1">
+          <path
+            d="M0 0h11v11H0zM0 13h11v11H0zM0 26h11v11H0zM26 0h11v11H26zM26 13h11v11H26zM26 26h11v11H26z"
+          />
+        </g>
+        <path fill="#FFD23F" d="M13 13h11v11H13z" />
+      </symbol>
+    </svg>
+
+    <!-- PASTE SLIDES HERE -->
+  </body>
+</html>
